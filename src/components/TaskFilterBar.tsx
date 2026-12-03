@@ -41,6 +41,7 @@ export const TaskFilterBar: React.FC<TaskFilterBarProps> = ({
             <option value="dueDateAsc">Due Date (Earliest First)</option>
             <option value="dueDateDesc">Due Date (Latest First)</option>
             <option value="priorityDesc">Priority (High to Low)</option>
+            <option value="priorityAsc">Priority (Low to High)</option>
             <option value="titleAsc">Title (A - Z)</option>
           </select>
 

@@ -16,7 +16,7 @@ export interface Task {
 
 export type FilterStatus = 'all' | Status;
 export type FilterPriority = 'all' | Priority;
-export type SortOption = 'dueDateAsc' | 'dueDateDesc' | 'priorityDesc' | 'createdDesc' | 'titleAsc';
+export type SortOption = 'dueDateAsc' | 'dueDateDesc' | 'priorityDesc' | 'priorityAsc' | 'createdDesc' | 'titleAsc';
 
 export interface TaskFilterOptions {
   status: FilterStatus;
