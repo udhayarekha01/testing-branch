@@ -174,6 +174,9 @@ export function App() {
       if (filters.sortBy === 'priorityDesc') {
         return priorityRank[b.priority] - priorityRank[a.priority];
       }
+      if (filters.sortBy === 'priorityAsc') {
+        return priorityRank[a.priority] - priorityRank[b.priority];
+      }
       if (filters.sortBy === 'titleAsc') {
         return a.title.localeCompare(b.title);
       }

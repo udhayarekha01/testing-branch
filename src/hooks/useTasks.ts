@@ -57,13 +57,26 @@ const INITIAL_TASKS: Task[] = [
   }
 ];
 
+const VALID_PRIORITIES: ReadonlySet<string> = new Set(['low', 'medium', 'high']);
+
+function normalizePriority(priority: unknown): Priority {
+  return typeof priority === 'string' && VALID_PRIORITIES.has(priority)
+    ? (priority as Priority)
+    : 'medium';
+}
+
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.map((t: Task) => ({
+            ...t,
+            priority: normalizePriority(t.priority),
+          }));
+        }
       }
     } catch (e) {
       console.error('Failed to load tasks from localStorage', e);
