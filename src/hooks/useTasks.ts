@@ -63,7 +63,11 @@ export function useTasks() {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.map((t: Task) =>
+            ['low', 'medium', 'high'].includes(t.priority) ? t : { ...t, priority: 'medium' as Priority }
+          );
+        }
       }
     } catch (e) {
       console.error('Failed to load tasks from localStorage', e);

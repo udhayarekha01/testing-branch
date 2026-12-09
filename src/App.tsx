@@ -172,7 +172,10 @@ export function App() {
         return b.dueDate.localeCompare(a.dueDate);
       }
       if (filters.sortBy === 'priorityDesc') {
-        return priorityRank[b.priority] - priorityRank[a.priority];
+        return (
+          priorityRank[b.priority] - priorityRank[a.priority] ||
+          b.createdAt.localeCompare(a.createdAt)
+        );
       }
       if (filters.sortBy === 'titleAsc') {
         return a.title.localeCompare(b.title);

@@ -21,7 +21,7 @@ interface TaskItemProps {
 const PRIORITY_BADGES = {
   high: { label: 'High', bg: 'bg-rose-50 text-rose-700 border-rose-200' },
   medium: { label: 'Medium', bg: 'bg-amber-50 text-amber-700 border-amber-200' },
-  low: { label: 'Low', bg: 'bg-slate-100 text-slate-700 border-slate-200' }
+  low: { label: 'Low', bg: 'bg-sky-50 text-sky-700 border-sky-200' }
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -75,7 +75,7 @@ export const TaskItem: React.FC<TaskItemProps> = ({
           : isOverdue
           ? 'border-rose-200 hover:border-rose-300 shadow-2xs'
           : 'border-slate-200 hover:border-slate-300 shadow-2xs hover:shadow-xs'
-      }`}
+      }${task.priority === 'high' && !isCompleted ? ' border-l-4 border-l-rose-500' : ''}`}
     >
       <div className="flex items-start gap-3.5">
         {/* Toggle completion checkbox button */}
